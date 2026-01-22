@@ -1,4 +1,4 @@
-# CX-Engine: Enterprise Security Scanning Platform
+# CX-Engine: Enterprise Security Scanning Platform *project abandoned for a while
 
 A hybrid open-source security scanning engine combining **Rust** for high-performance operations and **Python** for advanced analysis. CX-Engine is designed for enterprise security auditing with a modular, multi-engine architecture.
 
