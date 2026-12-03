@@ -1,5 +1,5 @@
 def main():
-    print("Hello from repl-nix-workspace!")
+    print("CX engine on!")
 
 
 if __name__ == "__main__":
