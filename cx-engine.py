@@ -1,23 +1,14 @@
-import argparse
-import subprocess
-import os
+#!/usr/bin/env python3
+"""Compatibility shim for the original `cx-engine.py <engine> --target <path>` entry point.
 
-def main():
-    parser = argparse.ArgumentParser(description="CX-Engine CLI Security Tool")
-    parser.add_argument("engine", choices=["ad", "web", "malware"], help="Scan engine to use")
-    parser.add_argument("--target", required=True, help="Target for the scan")
-    
-    args = parser.parse_args()
-    
-    if args.engine == "ad":
-        print("Running AD Scanner (Rust)...")
-        # In real build, we'd use the compiled binary
-        subprocess.run(["cargo", "run", "--manifest-path", "engines/ad/Cargo.toml"])
-    elif args.engine == "web":
-        print("Running Web Scanner (Python)...")
-        subprocess.run(["python3", "engines/web/scanner.py", "--target", args.target])
-    else:
-        print("Engine not implemented yet.")
+`malware` now runs the real engine. `ad` and `web` were simulated prototypes and live in legacy/.
+"""
+import sys
+
+sys.path.insert(0, "src")
+from cx_engine.cli import main  # noqa: E402
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) >= 4 and sys.argv[1] == "malware" and sys.argv[2] == "--target":
+        sys.exit(main(["scan", sys.argv[3]]))
+    sys.exit("usage: cx-engine.py malware --target <apk or folder>   (full CLI: `cx --help`)")
