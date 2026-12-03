@@ -61,7 +61,13 @@ def main(argv: list[str] | None = None) -> int:
 
     eng = Engine()
     if a.cmd == "scan":
-        results = eng.scan_many(_expand(a.paths), a.workers)
+        targets = [t for t in _expand(a.paths) if t.is_file()]
+        missing = [p for p in a.paths if not Path(p).exists()]
+        for m in missing:
+            print(f"{_c(ICON[Verdict.SUSPICIOUS][0], '33')} skipped, not found: {m}", file=sys.stderr)
+        if not targets:
+            return 3
+        results = eng.scan_many(targets, a.workers)
         if a.json:
             print(json.dumps([r.to_dict() for r in results], indent=2))
         for r in [] if a.json else results:
